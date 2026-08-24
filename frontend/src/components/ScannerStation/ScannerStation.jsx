@@ -1,0 +1,230 @@
+import React, { useState } from 'react';
+import { useResume } from '../../context/ResumeContext';
+import { uploadResumeFile } from '../../services/api';
+import { ScanningBeam } from './ScanningBeam';
+import { ScanningStageList } from './ScanningStageList';
+import { 
+  FileText, 
+  UploadCloud, 
+  Sparkles, 
+  Layers, 
+  CheckCircle2, 
+  AlertCircle,
+  Type,
+  ArrowRight
+} from 'lucide-react';
+
+export const ScannerStation = () => {
+  const { 
+    triggerDiagnosticScan, 
+    loadDemoResume, 
+    isScanning, 
+    scanStageIndex, 
+    SCAN_STAGES,
+    errorMsg,
+    setErrorMsg 
+  } = useResume();
+
+  const [dragActive, setDragActive] = useState(false);
+  const [pastedText, setPastedText] = useState('');
+  const [inputMode, setInputMode] = useState('file');
+
+  const handleFileUpload = async (file) => {
+    if (!file) return;
+    const name = file.name.toLowerCase();
+    if (!name.endsWith('.pdf') && !name.endsWith('.docx') && !name.endsWith('.txt')) {
+      setErrorMsg("Supported formats are PDF, DOCX, and TXT files.");
+      return;
+    }
+    setErrorMsg(null);
+    try {
+      const uploadRes = await uploadResumeFile(file);
+      await triggerDiagnosticScan(uploadRes.extracted_text, uploadRes.file_name);
+    } catch (err) {
+      console.error(err);
+      setErrorMsg(err.response?.data?.detail || "Failed to process resume file.");
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFileUpload(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleTextSubmit = () => {
+    if (!pastedText || pastedText.trim().length < 20) {
+      setErrorMsg("Please paste at least 20 characters of resume content.");
+      return;
+    }
+    triggerDiagnosticScan(pastedText, "Pasted_Resume_Text.txt");
+  };
+
+  return (
+    <div className="max-w-5xl mx-auto py-10 px-4">
+      
+      {/* Minimalist Hero */}
+      <div className="text-center space-y-4 mb-12">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <Layers className="w-3.5 h-3.5" />
+          <span>Smart Resume Diagnostic Station</span>
+        </div>
+        
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-100 font-sans">
+          See what your resume is <span className="text-gradient-indigo">really saying.</span>
+        </h1>
+        
+        <p className="text-zinc-400 text-base max-w-xl mx-auto font-sans leading-relaxed">
+          Instantly evaluate ATS alignment, skill signals, and quantifiable metrics using our intelligent diagnostic engine.
+        </p>
+      </div>
+
+      {/* Mode Selector Pill */}
+      <div className="flex justify-center mb-8">
+        <div className="bg-zinc-900/90 border border-zinc-800 rounded-full p-1.5 flex space-x-2 text-xs font-medium">
+          <button
+            onClick={() => setInputMode('file')}
+            className={`flex items-center gap-2 px-5 py-2 rounded-full transition-all ${
+              inputMode === 'file'
+                ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/20'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <UploadCloud className="w-4 h-4" />
+            <span>Upload Resume File</span>
+          </button>
+          <button
+            onClick={() => setInputMode('text')}
+            className={`flex items-center gap-2 px-5 py-2 rounded-full transition-all ${
+              inputMode === 'text'
+                ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/20'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Type className="w-4 h-4" />
+            <span>Paste Raw Text</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Error Alert Banner */}
+      {errorMsg && (
+        <div className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {/* Main Glass Card Workspace */}
+      <div className="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        
+        {isScanning ? (
+          <div className="py-12 text-center space-y-8 relative">
+            <ScanningBeam />
+            
+            {/* Document Silhouette Wireframe */}
+            <div className="w-44 h-60 mx-auto border-2 border-indigo-500/40 rounded-2xl bg-zinc-900/80 p-4 relative flex flex-col justify-between shadow-indigo-glow">
+              <div className="space-y-2 opacity-50">
+                <div className="h-3 bg-indigo-400 rounded w-3/4"></div>
+                <div className="h-2 bg-zinc-700 rounded w-1/2"></div>
+                <div className="h-2 bg-zinc-700 rounded w-full"></div>
+                <div className="h-2 bg-zinc-700 rounded w-5/6"></div>
+              </div>
+              <div className="space-y-2 opacity-50">
+                <div className="h-2.5 bg-emerald-400 rounded w-2/3"></div>
+                <div className="h-2 bg-zinc-700 rounded w-full"></div>
+                <div className="h-2 bg-zinc-700 rounded w-4/5"></div>
+              </div>
+              
+              <div className="absolute top-3 right-3 font-mono text-[10px] text-indigo-400 font-semibold animate-pulse">
+                SCANNING
+              </div>
+            </div>
+
+            {/* Stage Progress List */}
+            <ScanningStageList stages={SCAN_STAGES} currentStageIndex={scanStageIndex} />
+          </div>
+        ) : inputMode === 'file' ? (
+          /* File Dropzone */
+          <div
+            onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
+            onDragLeave={() => setDragActive(false)}
+            onDrop={handleDrop}
+            className={`border-2 border-dashed rounded-2xl p-10 sm:p-16 text-center transition-all duration-300 relative group cursor-pointer ${
+              dragActive
+                ? 'border-indigo-500 bg-indigo-500/10 shadow-indigo-glow'
+                : 'border-zinc-800 hover:border-indigo-500/40 hover:bg-zinc-900/40'
+            }`}
+          >
+            <input
+              type="file"
+              accept=".pdf,.docx,.txt"
+              onChange={(e) => e.target.files && handleFileUpload(e.target.files[0])}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+            />
+            
+            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+              <UploadCloud className="w-8 h-8" />
+            </div>
+
+            <h3 className="text-xl font-semibold text-zinc-100 mb-1">
+              Drop your resume file here
+            </h3>
+            
+            <p className="text-xs text-zinc-400 mb-6">
+              Supports <span className="text-indigo-400 font-semibold">PDF</span> or <span className="text-emerald-400 font-semibold">DOCX</span> documents up to 10MB
+            </p>
+
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+              <FileText className="w-4 h-4" />
+              <span>Select File from Computer</span>
+            </div>
+          </div>
+        ) : (
+          /* Raw Text Paste */
+          <div className="space-y-4">
+            <label className="block text-xs font-medium text-zinc-300">
+              Paste full resume text content below:
+            </label>
+            <textarea
+              value={pastedText}
+              onChange={(e) => setPastedText(e.target.value)}
+              placeholder="Paste full resume text here (Contact info, Summary, Work Experience, Technical Skills, Education...)"
+              className="w-full h-64 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+            />
+            <div className="flex justify-end">
+              <button
+                onClick={handleTextSubmit}
+                className="flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/25"
+              >
+                <span>Analyze Resume Content</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Footer Features & Demo Button */}
+        <div className="mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-4 text-zinc-400">
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> PDF & DOCX Extractor</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-indigo-400" /> 100% Local & Secure</span>
+          </div>
+
+          <button
+            onClick={loadDemoResume}
+            disabled={isScanning}
+            className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Try Demo Resume (1-Click)</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  );
+};
