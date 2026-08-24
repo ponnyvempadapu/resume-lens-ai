@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { analyzeResume, fetchDemoData, matchJobDescription } from '../services/api';
 
 const ResumeContext = createContext();
@@ -12,6 +12,26 @@ export const ResumeProvider = ({ children }) => {
   const [jobMatchData, setJobMatchData] = useState(null);
   const [comparisonData, setComparisonData] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
+
+  // Light / Dark Mode state management
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('resumelens_theme') || 'dark';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('resumelens_theme', theme);
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   const SCAN_STAGES = [
     "Document Detected",
@@ -27,10 +47,10 @@ export const ResumeProvider = ({ children }) => {
     setScanStageIndex(0);
     setErrorMsg(null);
 
-    // Simulate animated telemetry scanning stage progression
+    // Simulate animated scanning stage progression
     for (let i = 0; i < SCAN_STAGES.length; i++) {
       setScanStageIndex(i);
-      await new Promise(res => setTimeout(res, 450));
+      await new Promise(res => setTimeout(res, 400));
     }
 
     try {
@@ -62,7 +82,7 @@ export const ResumeProvider = ({ children }) => {
       await triggerDiagnosticScan(demoText, demoName);
     } catch (err) {
       console.error("Demo load error:", err);
-      setErrorMsg("Could not load demo sample. Using fallback demo analysis.");
+      setErrorMsg("Could not load demo sample.");
       setIsScanning(false);
     }
   };
@@ -85,7 +105,9 @@ export const ResumeProvider = ({ children }) => {
       triggerDiagnosticScan,
       loadDemoResume,
       errorMsg,
-      setErrorMsg
+      setErrorMsg,
+      theme,
+      toggleTheme
     }}>
       {children}
     </ResumeContext.Provider>

@@ -34,24 +34,24 @@ export const ImpactRewriterTool = () => {
   };
 
   const getLevelBadge = (lvl) => {
-    if (lvl === 'High') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
-    if (lvl === 'Medium') return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
-    return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
+    if (lvl === 'High') return 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold';
+    if (lvl === 'Medium') return 'bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 font-semibold';
+    return 'bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400 font-normal';
   };
 
   return (
     <div className="max-w-5xl mx-auto py-10 px-4 space-y-8 font-sans">
       
       {/* Header */}
-      <div className="border-b border-zinc-800/80 pb-6">
-        <div className="flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider">
-          <Zap className="w-4 h-4" />
-          <span>Impact Rewriter & Bullet Point Tuner</span>
+      <div className="border-b border-zinc-200 dark:border-zinc-800/80 pb-6">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-500">
+          <Zap className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
+          <span>Impact Rewriter & Bullet Tuner</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-zinc-100 mt-1">
+        <h1 className="text-3xl font-extrabold text-gradient-mono mt-1">
           Bullet Point Impact Optimizer
         </h1>
-        <p className="text-zinc-400 text-sm mt-1">
+        <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">
           Analyze any sentence from your resume on 4 impact axes and generate metric-backed improvements.
         </p>
       </div>
@@ -60,16 +60,16 @@ export const ImpactRewriterTool = () => {
       <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
         
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <label className="text-xs font-semibold text-zinc-200">
+          <label className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
             Bullet Point Text to Analyze:
           </label>
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-zinc-500">Samples:</span>
+            <span className="text-zinc-500 font-mono text-[11px]">Samples:</span>
             {sampleBullets.slice(0, 2).map((b, idx) => (
               <button
                 key={idx}
                 onClick={() => { setBullet(b); handleRewrite(b); }}
-                className="px-2.5 py-1 rounded-full bg-zinc-800 text-indigo-400 border border-zinc-700 text-xs hover:border-indigo-500 transition-all"
+                className="px-3 py-1 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs hover:opacity-90 transition-all"
               >
                 Sample {idx + 1}
               </button>
@@ -81,16 +81,16 @@ export const ImpactRewriterTool = () => {
           value={bullet}
           onChange={(e) => setBullet(e.target.value)}
           placeholder="e.g., Developed a full-stack web application using React and Spring Boot..."
-          className="w-full h-28 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500"
+          className="w-full h-28 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none font-mono"
         />
 
-        {errorMsg && <p className="text-rose-400 text-xs">{errorMsg}</p>}
+        {errorMsg && <p className="text-zinc-900 dark:text-zinc-100 text-xs font-mono">{errorMsg}</p>}
 
         <div className="flex justify-end">
           <button
             onClick={() => handleRewrite()}
             disabled={loading}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-lg shadow-indigo-500/25 transition-all"
+            className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs hover:opacity-90 transition-all shadow-md"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Gauge className="w-4 h-4" />}
             <span>Analyze Bullet Impact</span>
@@ -99,73 +99,73 @@ export const ImpactRewriterTool = () => {
 
       </div>
 
-      {/* Output Glass Cards */}
+      {/* Output */}
       {result && (
         <div className="space-y-6">
           
-          {/* 4-Axis Meter */}
+          {/* 4-Axis Assessment */}
           <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
-              <span className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
-                4-Axis Impact Meter Assessment
+            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
+              <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wide">
+                4-AXIS IMPACT ASSESSMENT
               </span>
-              <span className="text-xs font-extrabold text-amber-400 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                Score: {result.overall_impact_score} / 100
+              <span className="text-xs font-extrabold px-3.5 py-1 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-mono">
+                Impact Score: {result.overall_impact_score} / 100
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-1.5">
-                <div className="text-[11px] text-zinc-400">ACTION VERB</div>
-                <div className={`px-2.5 py-1 rounded-full font-bold border text-xs ${getLevelBadge(result.action_verb_level)}`}>
+              <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-center space-y-1.5">
+                <div className="text-[11px] text-zinc-500 font-mono font-semibold">ACTION VERB</div>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-mono ${getLevelBadge(result.action_verb_level)}`}>
                   {result.action_verb_level}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-1.5">
-                <div className="text-[11px] text-zinc-400">SPECIFICITY</div>
-                <div className={`px-2.5 py-1 rounded-full font-bold border text-xs ${getLevelBadge(result.specificity_level)}`}>
+              <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-center space-y-1.5">
+                <div className="text-[11px] text-zinc-500 font-mono font-semibold">SPECIFICITY</div>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-mono ${getLevelBadge(result.specificity_level)}`}>
                   {result.specificity_level}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-1.5">
-                <div className="text-[11px] text-zinc-400">TECH STACK</div>
-                <div className={`px-2.5 py-1 rounded-full font-bold border text-xs ${getLevelBadge(result.technology_level)}`}>
+              <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-center space-y-1.5">
+                <div className="text-[11px] text-zinc-500 font-mono font-semibold">TECH STACK</div>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-mono ${getLevelBadge(result.technology_level)}`}>
                   {result.technology_level}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-1.5">
-                <div className="text-[11px] text-zinc-400">METRIC IMPACT</div>
-                <div className={`px-2.5 py-1 rounded-full font-bold border text-xs ${getLevelBadge(result.impact_level)}`}>
+              <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-center space-y-1.5">
+                <div className="text-[11px] text-zinc-500 font-mono font-semibold">METRIC IMPACT</div>
+                <div className={`px-2.5 py-1 rounded-full text-xs font-mono ${getLevelBadge(result.impact_level)}`}>
                   {result.impact_level}
                 </div>
               </div>
 
             </div>
 
-            <p className="text-xs text-zinc-400 pt-2 border-t border-zinc-800/80 leading-relaxed">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800/80 leading-relaxed font-sans">
               {result.explanation}
             </p>
           </div>
 
-          {/* Metric-Enhanced Rewrites */}
+          {/* Metric Rewrites */}
           <div className="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-2 border-b border-zinc-800/80 pb-4 text-emerald-400 font-bold text-sm">
+            <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800/80 pb-4 font-bold text-sm text-zinc-900 dark:text-zinc-100">
               <Sparkles className="w-5 h-5" />
-              <span>Quantified High-Impact Rewrites</span>
+              <span>High-Impact Metric Rewrites</span>
             </div>
 
             <div className="space-y-3 text-xs">
               {result.suggested_improvements.map((sugg, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5 text-zinc-200">
-                  <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                <div key={idx} className="p-4 rounded-2xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 space-y-1 text-xs">
+                  <div className="flex items-center gap-2 font-bold opacity-80 font-mono">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Option {idx + 1} (Quantified Metric):</span>
                   </div>
-                  <p className="text-zinc-100 font-sans text-sm pl-6 leading-relaxed">{sugg}</p>
+                  <p className="font-sans text-sm pl-6 leading-relaxed font-medium">{sugg}</p>
                 </div>
               ))}
             </div>

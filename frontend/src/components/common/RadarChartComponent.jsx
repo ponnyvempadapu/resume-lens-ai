@@ -17,15 +17,15 @@ export const RadarChartComponent = ({ scores }) => {
     <div className="w-full h-64 font-sans text-xs">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data}>
-          <PolarGrid stroke="#27272a" />
+          <PolarGrid stroke="#3f3f46" strokeDasharray="3 3" />
           <PolarAngleAxis dataKey="subject" stroke="#a1a1aa" tick={{ fill: '#a1a1aa', fontSize: 11 }} />
-          <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#27272a" tick={{ fill: '#71717a', fontSize: 10 }} />
+          <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#3f3f46" tick={{ fill: '#71717a', fontSize: 10 }} />
           <Radar
             name="Score Index"
             dataKey="value"
-            stroke="#6366f1"
-            fill="#6366f1"
-            fillOpacity={0.3}
+            stroke="#f4f4f5"
+            fill="#e4e4e7"
+            fillOpacity={0.25}
           />
           <Tooltip
             contentStyle={{ backgroundColor: '#18181b', borderColor: '#3f3f46', color: '#f4f4f5', borderRadius: '12px' }}

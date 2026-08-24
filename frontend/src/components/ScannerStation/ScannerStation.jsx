@@ -33,7 +33,7 @@ export const ScannerStation = () => {
     if (!file) return;
     const name = file.name.toLowerCase();
     if (!name.endsWith('.pdf') && !name.endsWith('.docx') && !name.endsWith('.txt')) {
-      setErrorMsg("Supported formats are PDF, DOCX, and TXT files.");
+      setErrorMsg("Supported file formats are PDF, DOCX, and TXT.");
       return;
     }
     setErrorMsg(null);
@@ -56,7 +56,7 @@ export const ScannerStation = () => {
 
   const handleTextSubmit = () => {
     if (!pastedText || pastedText.trim().length < 20) {
-      setErrorMsg("Please paste at least 20 characters of resume content.");
+      setErrorMsg("Please paste at least 20 characters of resume text.");
       return;
     }
     triggerDiagnosticScan(pastedText, "Pasted_Resume_Text.txt");
@@ -65,42 +65,42 @@ export const ScannerStation = () => {
   return (
     <div className="max-w-5xl mx-auto py-10 px-4">
       
-      {/* Minimalist Hero */}
+      {/* Editorial Hero */}
       <div className="text-center space-y-4 mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs font-mono font-bold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 uppercase tracking-widest">
           <Layers className="w-3.5 h-3.5" />
-          <span>Smart Resume Diagnostic Station</span>
+          <span>Diagnostic Scanner Station</span>
         </div>
         
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-100 font-sans">
-          See what your resume is <span className="text-gradient-indigo">really saying.</span>
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight font-sans text-gradient-mono">
+          See what your resume is <span className="underline decoration-zinc-500 underline-offset-8">really saying.</span>
         </h1>
         
-        <p className="text-zinc-400 text-base max-w-xl mx-auto font-sans leading-relaxed">
-          Instantly evaluate ATS alignment, skill signals, and quantifiable metrics using our intelligent diagnostic engine.
+        <p className="text-zinc-500 dark:text-zinc-400 text-base max-w-xl mx-auto font-sans leading-relaxed">
+          Intelligent ATS alignment, skill signal heatmaps, and impact scores in a clean B&W editorial workspace.
         </p>
       </div>
 
       {/* Mode Selector Pill */}
       <div className="flex justify-center mb-8">
-        <div className="bg-zinc-900/90 border border-zinc-800 rounded-full p-1.5 flex space-x-2 text-xs font-medium">
+        <div className="bg-zinc-100 dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-1.5 flex space-x-2 text-xs font-semibold">
           <button
             onClick={() => setInputMode('file')}
             className={`flex items-center gap-2 px-5 py-2 rounded-full transition-all ${
               inputMode === 'file'
-                ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/20'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-md'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
             <UploadCloud className="w-4 h-4" />
-            <span>Upload Resume File</span>
+            <span>Upload Document</span>
           </button>
           <button
             onClick={() => setInputMode('text')}
             className={`flex items-center gap-2 px-5 py-2 rounded-full transition-all ${
               inputMode === 'text'
-                ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white font-semibold shadow-md shadow-indigo-500/20'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-md'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
             <Type className="w-4 h-4" />
@@ -109,9 +109,9 @@ export const ScannerStation = () => {
         </div>
       </div>
 
-      {/* Error Alert Banner */}
+      {/* Error Banner */}
       {errorMsg && (
-        <div className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium flex items-center gap-3">
+        <div className="mb-6 p-4 rounded-2xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-mono flex items-center gap-3">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -125,21 +125,20 @@ export const ScannerStation = () => {
             <ScanningBeam />
             
             {/* Document Silhouette Wireframe */}
-            <div className="w-44 h-60 mx-auto border-2 border-indigo-500/40 rounded-2xl bg-zinc-900/80 p-4 relative flex flex-col justify-between shadow-indigo-glow">
-              <div className="space-y-2 opacity-50">
-                <div className="h-3 bg-indigo-400 rounded w-3/4"></div>
-                <div className="h-2 bg-zinc-700 rounded w-1/2"></div>
-                <div className="h-2 bg-zinc-700 rounded w-full"></div>
-                <div className="h-2 bg-zinc-700 rounded w-5/6"></div>
+            <div className="w-44 h-60 mx-auto border-2 border-zinc-400 dark:border-zinc-600 rounded-2xl bg-zinc-900/90 dark:bg-zinc-950 p-4 relative flex flex-col justify-between shadow-silver-glow">
+              <div className="space-y-2 opacity-60">
+                <div className="h-3 bg-zinc-100 rounded w-3/4"></div>
+                <div className="h-2 bg-zinc-600 rounded w-1/2"></div>
+                <div className="h-2 bg-zinc-600 rounded w-full"></div>
+                <div className="h-2 bg-zinc-600 rounded w-5/6"></div>
               </div>
-              <div className="space-y-2 opacity-50">
-                <div className="h-2.5 bg-emerald-400 rounded w-2/3"></div>
-                <div className="h-2 bg-zinc-700 rounded w-full"></div>
-                <div className="h-2 bg-zinc-700 rounded w-4/5"></div>
+              <div className="space-y-2 opacity-60">
+                <div className="h-2.5 bg-zinc-300 rounded w-2/3"></div>
+                <div className="h-2 bg-zinc-600 rounded w-full"></div>
               </div>
               
-              <div className="absolute top-3 right-3 font-mono text-[10px] text-indigo-400 font-semibold animate-pulse">
-                SCANNING
+              <div className="absolute top-3 right-3 font-mono text-[10px] text-zinc-100 font-bold animate-pulse">
+                DECODING
               </div>
             </div>
 
@@ -154,8 +153,8 @@ export const ScannerStation = () => {
             onDrop={handleDrop}
             className={`border-2 border-dashed rounded-2xl p-10 sm:p-16 text-center transition-all duration-300 relative group cursor-pointer ${
               dragActive
-                ? 'border-indigo-500 bg-indigo-500/10 shadow-indigo-glow'
-                : 'border-zinc-800 hover:border-indigo-500/40 hover:bg-zinc-900/40'
+                ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-200/50 dark:bg-zinc-800/50'
+                : 'border-zinc-300 dark:border-zinc-800 hover:border-zinc-500 dark:hover:border-zinc-600'
             }`}
           >
             <input
@@ -165,41 +164,41 @@ export const ScannerStation = () => {
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
             />
             
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
               <UploadCloud className="w-8 h-8" />
             </div>
 
-            <h3 className="text-xl font-semibold text-zinc-100 mb-1">
-              Drop your resume file here
+            <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-1 font-sans">
+              Drag & Drop your resume here
             </h3>
             
-            <p className="text-xs text-zinc-400 mb-6">
-              Supports <span className="text-indigo-400 font-semibold">PDF</span> or <span className="text-emerald-400 font-semibold">DOCX</span> documents up to 10MB
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6">
+              Supports <span className="font-bold text-zinc-900 dark:text-zinc-100">PDF</span> or <span className="font-bold text-zinc-900 dark:text-zinc-100">DOCX</span> files
             </p>
 
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-bold hover:opacity-90 transition-all shadow-md">
               <FileText className="w-4 h-4" />
-              <span>Select File from Computer</span>
+              <span>Browse Local File</span>
             </div>
           </div>
         ) : (
           /* Raw Text Paste */
           <div className="space-y-4">
-            <label className="block text-xs font-medium text-zinc-300">
-              Paste full resume text content below:
+            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              Paste your raw resume text:
             </label>
             <textarea
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder="Paste full resume text here (Contact info, Summary, Work Experience, Technical Skills, Education...)"
-              className="w-full h-64 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="w-full h-64 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 font-mono"
             />
             <div className="flex justify-end">
               <button
                 onClick={handleTextSubmit}
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/25"
+                className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs hover:opacity-90 transition-all shadow-md"
               >
-                <span>Analyze Resume Content</span>
+                <span>Decode Resume Content</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -207,16 +206,16 @@ export const ScannerStation = () => {
         )}
 
         {/* Footer Features & Demo Button */}
-        <div className="mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> PDF & DOCX Extractor</span>
-            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-indigo-400" /> 100% Local & Secure</span>
+        <div className="mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-4 text-zinc-500 dark:text-zinc-400 font-medium">
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-zinc-900 dark:text-zinc-100" /> PDF & DOCX Parser</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-zinc-900 dark:text-zinc-100" /> 100% Local & Secure</span>
           </div>
 
           <button
             onClick={loadDemoResume}
             disabled={isScanning}
-            className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+            className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 hover:underline font-bold transition-all"
           >
             <Sparkles className="w-4 h-4" />
             <span>Try Demo Resume (1-Click)</span>

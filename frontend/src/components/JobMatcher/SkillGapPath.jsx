@@ -8,59 +8,59 @@ export const SkillGapPath = ({ roadmap = [] }) => {
     <div className="glass-card rounded-3xl p-6 sm:p-8 font-sans space-y-6">
       
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
+      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
         <div className="flex items-center gap-2.5">
-          <Rocket className="w-5 h-5 text-emerald-400" />
-          <h3 className="text-base font-semibold text-zinc-100 uppercase tracking-wide">
+          <Rocket className="w-5 h-5 text-zinc-900 dark:text-zinc-100" />
+          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wide">
             Skill Gap Learning Roadmap
           </h3>
         </div>
-        <span className="text-xs text-emerald-400 font-semibold px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-          {roadmap.length} Skill Gap Pathways
+        <span className="text-xs text-zinc-900 dark:text-zinc-100 font-bold font-mono px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-800">
+          {roadmap.length} Pathways
         </span>
       </div>
 
       {/* Pathway Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
         {roadmap.map((step, idx) => (
-          <div key={idx} className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-4 flex flex-col justify-between">
+          <div key={idx} className="p-5 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-4 flex flex-col justify-between">
             
-            {/* Step 1: Missing Skill */}
+            {/* Step 1 */}
             <div className="space-y-1">
-              <div className="text-[10px] text-amber-400 font-mono uppercase font-semibold">
+              <div className="text-[10px] font-mono font-bold text-zinc-500 uppercase">
                 STEP 1: TARGET MISSING SKILL
               </div>
-              <div className="text-base font-bold text-zinc-100 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+              <div className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
                 <span>{step.missing_skill}</span>
               </div>
-              <span className="text-[11px] text-zinc-400">Category: {step.category}</span>
+              <span className="text-[11px] text-zinc-500">Category: {step.category}</span>
             </div>
 
-            <div className="flex justify-center my-1 text-zinc-600">
-              <ArrowDown className="w-4 h-4 text-indigo-400 animate-bounce" />
+            <div className="flex justify-center my-1 text-zinc-400">
+              <ArrowDown className="w-4 h-4 animate-bounce" />
             </div>
 
-            {/* Step 2: Suggested Learning */}
-            <div className="space-y-1 bg-zinc-950/60 p-3 rounded-xl border border-zinc-800/80">
-              <div className="text-[10px] text-indigo-400 font-mono uppercase font-semibold flex items-center gap-1">
+            {/* Step 2 */}
+            <div className="space-y-1 bg-white dark:bg-zinc-950 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800">
+              <div className="text-[10px] font-mono font-bold text-zinc-900 dark:text-zinc-100 uppercase flex items-center gap-1">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>SUGGESTED LEARNING</span>
               </div>
-              <p className="text-zinc-300 leading-relaxed">{step.suggested_learning}</p>
+              <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{step.suggested_learning}</p>
             </div>
 
-            <div className="flex justify-center my-1 text-zinc-600">
-              <ArrowDown className="w-4 h-4 text-emerald-400" />
+            <div className="flex justify-center my-1 text-zinc-400">
+              <ArrowDown className="w-4 h-4" />
             </div>
 
-            {/* Step 3: Portfolio Project */}
-            <div className="space-y-1 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/30">
-              <div className="text-[10px] text-emerald-400 font-mono uppercase font-semibold flex items-center gap-1">
+            {/* Step 3 */}
+            <div className="space-y-1 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 p-3 rounded-xl">
+              <div className="text-[10px] font-mono font-bold uppercase flex items-center gap-1 opacity-80">
                 <Rocket className="w-3.5 h-3.5" />
-                <span>RECOMMENDED PORTFOLIO PROJECT</span>
+                <span>PORTFOLIO PROJECT</span>
               </div>
-              <p className="text-zinc-200 font-medium leading-relaxed">{step.portfolio_project}</p>
+              <p className="font-semibold leading-relaxed text-xs">{step.portfolio_project}</p>
             </div>
 
           </div>

@@ -3,67 +3,84 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-main: #fafafa;
+    --text-main: #09090b;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(228, 228, 231, 0.9);
+  }
+
+  .dark {
+    --bg-main: #050505;
+    --text-main: #f4f4f5;
+    --card-bg: rgba(18, 18, 20, 0.75);
+    --card-border: rgba(39, 39, 42, 0.8);
+  }
+
   body {
-    background-color: #09090b;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     background-image: 
-      radial-gradient(ellipse at 50% -20%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
-      radial-gradient(ellipse at 80% 100%, rgba(56, 189, 248, 0.05) 0%, transparent 60%);
-    color: #f4f4f5;
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Marbled Noise Texture Layer */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 }
 
-/* Linear / Apple Sleek Glass Cards */
+/* Glass Marble Card Styles */
 .glass-card {
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(39, 39, 42, 0.8);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(63, 63, 70, 0.9);
-}
-
-.glass-card-interactive {
-  background: rgba(24, 24, 27, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(39, 39, 42, 0.8);
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card-interactive:hover {
-  background: rgba(24, 24, 27, 0.9);
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateY(-1px);
+.dark .glass-card {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
-/* Text Accent Glows */
-.text-gradient-indigo {
-  background: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
+.light .glass-card {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+.glass-card:hover {
+  border-color: rgba(161, 161, 170, 0.4);
+}
+
+/* GenZ Typography Gradient Accents */
+.text-gradient-mono {
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+.light .text-gradient-mono {
+  background: linear-gradient(135deg, #09090b 0%, #52525b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Custom Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+  border-radius: 3px;
 }

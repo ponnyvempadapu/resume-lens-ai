@@ -4,28 +4,23 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1', // Primary Indigo
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-          950: '#1e1b4b',
+        obsidian: {
+          950: '#050505',
+          900: '#0c0c0d',
+          850: '#121214',
+          800: '#18181b',
+          700: '#27272a'
         },
-        surface: {
-          bg: '#09090b',        // Dark Zinc canvas
-          card: '#121215',      // Card surface
-          cardHover: '#18181b', // Card hover surface
-          border: '#27272a',    // Subtle border
-          borderHover: '#3f3f46'
+        marble: {
+          50: '#ffffff',
+          100: '#fafafa',
+          200: '#f4f4f5',
+          300: '#e4e4e7',
+          400: '#d4d4d8'
         }
       },
       fontFamily: {
@@ -33,10 +28,9 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif']
       },
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.4)',
-        'indigo-glow': '0 0 25px -5px rgba(99, 102, 241, 0.25)',
-        'cyan-glow': '0 0 25px -5px rgba(56, 189, 248, 0.25)',
-        'emerald-glow': '0 0 25px -5px rgba(52, 211, 153, 0.25)',
+        'marble-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.1)',
+        'marble-light': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.08)',
+        'silver-glow': '0 0 20px -3px rgba(255, 255, 255, 0.15)',
       }
     },
   },

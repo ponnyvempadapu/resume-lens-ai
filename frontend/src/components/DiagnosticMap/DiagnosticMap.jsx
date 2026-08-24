@@ -16,12 +16,12 @@ export const DiagnosticMap = () => {
   if (!analysisData) {
     return (
       <div className="max-w-4xl mx-auto py-20 px-4 text-center font-sans space-y-4">
-        <Activity className="w-12 h-12 text-indigo-400 mx-auto animate-pulse" />
-        <h2 className="text-xl font-bold text-zinc-100">NO ACTIVE DIAGNOSTIC SESSION</h2>
-        <p className="text-zinc-400 text-sm">Please upload or paste a resume in the Scanner Station to view telemetry insights.</p>
+        <Activity className="w-12 h-12 text-zinc-900 dark:text-zinc-100 mx-auto animate-pulse" />
+        <h2 className="text-xl font-extrabold text-zinc-900 dark:text-zinc-100">NO DIAGNOSTIC SESSION ACTIVE</h2>
+        <p className="text-zinc-500 text-sm">Upload or paste a resume in the Scanner Station to view editorial telemetry map nodes.</p>
         <button
           onClick={() => setActiveTab('scanner')}
-          className="px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-lg shadow-indigo-500/25 transition-all"
+          className="px-6 py-2.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold text-xs shadow-md transition-all"
         >
           Go to Scanner Station
         </button>
@@ -33,14 +33,14 @@ export const DiagnosticMap = () => {
     <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 space-y-8 font-sans">
       
       {/* Canvas Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-indigo-400 font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 font-semibold uppercase tracking-widest font-mono">
             <span>Diagnostic Telemetry Canvas</span>
-            <span className="text-zinc-600">•</span>
-            <span className="text-zinc-400 font-mono text-[11px]">FILE: {analysisData.file_name}</span>
+            <span>•</span>
+            <span>FILE: {analysisData.file_name}</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-zinc-100 mt-1">
+          <h1 className="text-3xl font-extrabold text-gradient-mono mt-1">
             Resume Diagnostic Overview
           </h1>
         </div>
@@ -48,7 +48,7 @@ export const DiagnosticMap = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setActiveTab('jobmatch')}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/25 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-bold shadow-md hover:opacity-90 transition-all"
           >
             <span>Match Job Description</span>
             <ArrowRight className="w-4 h-4" />

@@ -11,9 +11,9 @@ const AppContent = () => {
   const { activeTab } = useResume();
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-obsidian-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900 transition-colors duration-300">
       
-      {/* Top Header */}
+      {/* Header with Light/Dark Mode Toggle */}
       <DiagnosticHeader />
 
       {/* Main Content Area */}
@@ -26,12 +26,14 @@ const AppContent = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-5 px-6 text-center font-sans text-xs text-zinc-500">
+      <footer className="border-t border-zinc-200 dark:border-zinc-900 bg-white/80 dark:bg-obsidian-950/80 py-5 px-6 text-center font-sans text-xs text-zinc-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="font-medium text-zinc-400">ResumeLens AI – Intelligent Career Diagnostic Engine</span>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="font-mono text-zinc-400">SYSTEM ONLINE</span>
+          <span className="font-medium text-zinc-600 dark:text-zinc-400">
+            ResumeLens AI – Editorial GenZ Noir Diagnostic Platform
+          </span>
+          <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+            <span className="w-2 h-2 rounded-full bg-zinc-900 dark:bg-zinc-100 animate-pulse"></span>
+            <span>SYSTEM ONLINE</span>
           </div>
         </div>
       </footer>
