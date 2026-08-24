@@ -113,7 +113,7 @@ class BulletImproveRequest(BaseModel):
 
 class BulletImproveResponse(BaseModel):
     original: str
-    action_verb_level: str  # "High", "Medium", "Low"
+    action_verb_level: str
     specificity_level: str
     impact_level: str
     technology_level: str
@@ -140,3 +140,36 @@ class CompareResponse(BaseModel):
     delta_summary: str
     key_improvements: List[str]
     regressions: List[str]
+
+# --- SMART CANDIDATE SCREENER & 1-10 LLM RATING SCHEMAS ---
+
+class CandidateScreenRequest(BaseModel):
+    candidate_name: str
+    candidate_email: Optional[str] = None
+    resume_text: str
+    job_description: str
+    target_role: Optional[str] = "Software Engineer"
+
+class CandidateScreenResult(BaseModel):
+    candidate_name: str
+    candidate_email: Optional[str] = None
+    fit_rating_10: int  # 1 to 10 scale
+    shortlist_status: str  # "SHORTLISTED", "POTENTIAL FIT", "NOT SHORTLISTED"
+    justification: str
+    key_strengths: List[str]
+    red_flags: List[str]
+    recommendation: str
+    matched_skills: List[str]
+    missing_skills: List[str]
+    match_percentage: int
+
+class ShortlistRequest(BaseModel):
+    job_description: str
+    target_role: Optional[str] = "Software Engineer"
+    candidates: List[CandidateScreenRequest]
+
+class ShortlistResponse(BaseModel):
+    job_title: str
+    total_candidates_screened: int
+    shortlisted_count: int
+    candidates: List[CandidateScreenResult]

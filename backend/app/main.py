@@ -1,15 +1,15 @@
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import resume, analysis, job, bullet
+from app.routers import resume, analysis, job, bullet, screener
 
 app = FastAPI(
-    title="ResumeLens AI - Career Diagnostic Lab Backend",
-    description="Intelligent Smart Resume Scanner, ATS Analyzer, Job Matcher & Career Diagnostic Engine.",
-    version="1.0.0"
+    title="ResumeLens AI - Smart Resume Screener & Career Diagnostic Engine",
+    description="Intelligent Resume Scanner, ATS Analyzer, LLM 1-10 Candidate Screener & Shortlist Platform.",
+    version="1.1.0"
 )
 
-# CORS configuration supporting environment variable override
+# CORS configuration
 env_origins = os.getenv("ALLOWED_ORIGINS", "")
 if env_origins:
     allowed_origins = [origin.strip() for origin in env_origins.split(",") if origin.strip()]
@@ -34,13 +34,14 @@ app.include_router(resume.router)
 app.include_router(analysis.router)
 app.include_router(job.router)
 app.include_router(bullet.router)
+app.include_router(screener.router)
 
 @app.get("/")
 def root():
     return {
         "status": "online",
-        "system": "ResumeLens AI Diagnostic Engine",
-        "version": "1.0.0",
+        "system": "ResumeLens AI Smart Screener Engine",
+        "version": "1.1.0",
         "docs": "/docs"
     }
 

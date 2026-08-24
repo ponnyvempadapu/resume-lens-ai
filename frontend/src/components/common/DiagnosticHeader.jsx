@@ -9,7 +9,8 @@ import {
   Sparkles, 
   Sun, 
   Moon,
-  Layers
+  Layers,
+  UserCheck
 } from 'lucide-react';
 
 export const DiagnosticHeader = () => {
@@ -26,7 +27,8 @@ export const DiagnosticHeader = () => {
   const navItems = [
     { id: 'scanner', label: 'Scanner Station', icon: Scan },
     { id: 'diagnostic', label: 'Diagnostic Map', icon: Activity, disabled: !analysisData },
-    { id: 'jobmatch', label: 'Job Description Matcher', icon: Target, disabled: !analysisData },
+    { id: 'screener', label: 'Smart Screener (1–10 LLM)', icon: UserCheck },
+    { id: 'jobmatch', label: 'Job Matcher', icon: Target, disabled: !analysisData },
     { id: 'rewriter', label: 'Impact Rewriter', icon: Zap },
     { id: 'compare', label: 'Career Delta V1/V2', icon: GitCompare },
   ];
@@ -58,7 +60,7 @@ export const DiagnosticHeader = () => {
           </div>
         </div>
 
-        {/* Minimalist B&W Pill Tab Bar */}
+        {/* Minimalist Tab Bar */}
         <nav className="flex items-center bg-zinc-100 dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-1.5 space-x-1 overflow-x-auto max-w-full">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -68,7 +70,7 @@ export const DiagnosticHeader = () => {
                 key={item.id}
                 onClick={() => !item.disabled && setActiveTab(item.id)}
                 disabled={item.disabled || isScanning}
-                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
                   isActive
                     ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm'
                     : item.disabled
@@ -86,7 +88,6 @@ export const DiagnosticHeader = () => {
         {/* Theme Toggle & Demo Actions */}
         <div className="flex items-center gap-3">
           
-          {/* Light / Dark Mode Toggle Button */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle Light and Dark Mode"
@@ -99,7 +100,6 @@ export const DiagnosticHeader = () => {
             )}
           </button>
 
-          {/* Demo Resume Button */}
           <button
             onClick={loadDemoResume}
             disabled={isScanning}
